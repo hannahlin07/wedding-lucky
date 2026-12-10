@@ -2,6 +2,13 @@ spring:
   application:
     name: wedding-lucky-api
 
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+    validate-on-migrate: true
+    clean-disabled: true
+
   datasource:
     url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:wedding_lucky}
     username: ${DB_USERNAME:wedding_lucky_app}
